@@ -1,0 +1,17 @@
+paso,tabla_destino,leidos,insertados,actualizados,eliminados,marcados_eliminados,corregidos,rechazados,descartados,duracion_seg
+cargar_dim:dim_estado,dw.dim_estado,24,0,0,0,0,0,0,0,0.006
+cargar_dim:dim_paciente,dw.dim_paciente,35,0,0,0,0,0,0,0,0.006
+cargar_dim:dim_medico,dw.dim_medico,10,0,0,0,0,0,0,0,0.010
+cargar_dim:dim_area,dw.dim_area,8,0,0,0,0,0,0,0,0.009
+cargar_dim:dim_personal_sanitario,dw.dim_personal_sanitario,10,0,0,0,0,0,0,0,0.013
+cargar_dim:dim_diagnostico,dw.dim_diagnostico,16,0,0,0,0,0,0,0,0.017
+cargar_dim:dim_tratamiento,dw.dim_tratamiento,10,0,0,0,0,0,0,0,0.015
+cargar_dim:dim_medicina,dw.dim_medicina,16,0,0,0,0,0,0,0,0.014
+cargar_dim:dim_efecto_secundario,dw.dim_efecto_secundario,8,0,0,0,0,0,0,0,0.009
+cargar_dim:dim_intervencion,dw.dim_intervencion,10,0,0,0,0,0,0,0,0.008
+cargar_dim:dim_cliente,dw.dim_cliente,42,0,0,0,0,0,0,0,0.009
+cargar_dim:dim_poliza,dw.dim_poliza,31,0,0,0,0,0,0,0,0.007
+cargar_puente:tratamiento_medicina,dw.bridge_tratamiento_medicina,0,0,0,0,0,0,0,0,0.008
+cargar_puente:medico_especialidad,dw.bridge_medico_especialidad,0,0,0,0,0,0,0,0,0.006
+cargar_puente:grupo_efecto,dw.grupo_efecto,0,0,0,0,0,0,0,0,0.003
+cargar_puente:grupo_equipo,dw.grupo_equipo,0,0,0,0,0,0,0,0,0.004

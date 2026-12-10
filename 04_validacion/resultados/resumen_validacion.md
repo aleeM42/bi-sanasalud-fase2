@@ -1,6 +1,6 @@
 # Resumen de Validación y Reconciliación (V01–V26)
 
-- **Fecha de ejecución:** 2026-12-10 09:01:39
+- **Fecha de ejecución:** 2026-12-10 09:12:46
 - **Resultado global:** **100% PASS** (26/26 controles aprobados, 0 fallidos)
 
 | ID | Control | Estado | Esperado | Obtenido |
@@ -26,7 +26,7 @@
 | `V19` | Ind. 6 (OLTP independiente = dw.v_ind6) | **PASS** | Coincidencia exacta | 2 grupos idénticos (tolerancia <= 0.02) |
 | `V20` | Ind. 7 (OLTP+CSV independiente = dw.v_ind7) | **PASS** | Coincidencia exacta | 7 grupos idénticos (tolerancia <= 0.02) |
 | `V21` | Ind. 8 (EPIDEMIOLOGIA.txt independiente = dw.v_ind8) | **PASS** | Coincidencia exacta | 7 grupos idénticos (tolerancia <= 0.02) |
-| `V22` | Idempotencia: segundo incremental insertó/modificó 0 filas | **PASS** | 0 cambios | run_id=4 cambios=0 |
+| `V22` | Idempotencia: segundo incremental insertó/modificó 0 filas | **PASS** | 0 cambios | run_id=3 cambios=0 |
 | `V23` | Todas las 26 cédulas de los CSV existen en oltp.pac | **PASS** | 0 faltantes | 0 faltantes (26 verificadas) |
 | `V24` | Sincronía de bajas: OLTP y DW sin huérfanos ni faltantes | **PASS** | 0 discrepancias | 0 discrepancias en 8 chequeos |
 | `V25` | ensayo-defensa = PASS en todos sus pasos | **PASS** | 100% PASS | 10/10 pasos PASS |

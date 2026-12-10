@@ -2,8 +2,8 @@
 
 Nota: los datos del lote incremental (`03_datos_incrementales.sql`, `HISTORIAS_MEDICAS_20261208.csv` y `EPIDEMIOLOGIA_20261208.txt`) son **datos sintéticos generados para la demostración** del período 2026-12-01 al 2026-12-08.
 
-- **Primera ejecución incremental:** `run_id = 3` (total de cambios aplicados: **122**)
-- **Segunda ejecución incremental (idempotencia):** `run_id = 4` (total de cambios aplicados: **0** → **PASS**)
+- **Primera ejecución incremental:** `run_id = 2` (total de cambios aplicados: **122**)
+- **Segunda ejecución incremental (idempotencia):** `run_id = 3` (total de cambios aplicados: **0** → **PASS**)
 - **Facturas pagadas:** 246 → 266 (Δ = +20)
 - **Monto pagado acumulado (Bs.):** 302,080.63 → 310,045.63
 - **Cortes epidemiológicos cargados:** 1 → 2
@@ -43,4 +43,4 @@ Nota: los datos del lote incremental (`03_datos_incrementales.sql`, `HISTORIAS_M
 
 ## 3. Verificación de idempotencia (segunda ejecución sin cambios en fuentes)
 
-Al re-ejecutar `python -m etl.main --modo incremental` (`run_id=4`) sin modificaciones nuevas en `oltp.log_cambios` ni en los archivos fuente (mismo hash SHA-256 en `etl.archivo_cargado`), el ETL registró **0 insertados, 0 actualizados, 0 eliminados y 0 marcados**.
+Al re-ejecutar `python -m etl.main --modo incremental` (`run_id=3`) sin modificaciones nuevas en `oltp.log_cambios` ni en los archivos fuente (mismo hash SHA-256 en `etl.archivo_cargado`), el ETL registró **0 insertados, 0 actualizados, 0 eliminados y 0 marcados**.
