@@ -1,0 +1,25 @@
+id_estado,nombre,region,capital,lat,lon
+1,Distrito Capital,Capital,Caracas,10.4806,-66.9036
+2,Amazonas,Guayana,Puerto Ayacucho,5.6639,-67.6236
+3,Anzoátegui,Nororiental,Barcelona,10.1333,-64.7
+4,Apure,Llanos,San Fernando de Apure,7.8878,-67.4724
+5,Aragua,Central,Maracay,10.2469,-67.5958
+6,Barinas,Los Andes,Barinas,8.6226,-70.2075
+7,Bolívar,Guayana,Ciudad Bolívar,8.1292,-63.5409
+8,Carabobo,Central,Valencia,10.162,-68.0077
+9,Cojedes,Central,San Carlos,9.6612,-68.5827
+10,Delta Amacuro,Guayana,Tucupita,9.0622,-62.05
+11,Falcón,Centroccidental,Coro,11.4045,-69.6734
+12,Guárico,Llanos,San Juan de los Morros,9.9115,-67.3538
+13,La Guaira,Capital,La Guaira,10.599,-66.9331
+14,Lara,Centroccidental,Barquisimeto,10.0678,-69.3474
+15,Mérida,Los Andes,Mérida,8.5897,-71.1561
+16,Miranda,Capital,Los Teques,10.3445,-67.0433
+17,Monagas,Nororiental,Maturín,9.7457,-63.1832
+18,Nueva Esparta,Insular,La Asunción,11.0333,-63.8628
+19,Portuguesa,Centroccidental,Guanare,9.0418,-69.7421
+20,Sucre,Nororiental,Cumaná,10.4539,-64.1826
+21,Táchira,Los Andes,San Cristóbal,7.7669,-72.225
+22,Trujillo,Los Andes,Trujillo,9.3667,-70.4331
+23,Yaracuy,Centroccidental,San Felipe,10.3399,-68.7425
+24,Zulia,Zuliana,Maracaibo,10.6545,-71.6406

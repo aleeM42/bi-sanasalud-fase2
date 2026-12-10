@@ -1,0 +1,8 @@
+tabla,clave,anomalia,tratamiento_esperado
+pac,ci_pac=25410001,"Nombre y apellido con espacios sobrantes y en minúsculas ('  carlos   alberto  ', 'perez   gomez ')","Corregido (TRIM, espacios colapsados, Title Case) y registrado en etl.calidad_log"
+medico,ci_medico=12500003,"Nombre y apellido con espacios sobrantes y en minúsculas ('  maria   elena ', '  rodriguez  ')","Corregido (TRIM, espacios colapsados, Title Case) y registrado en etl.calidad_log"
+prescribe,ci_medico=12500002|ci_pac=20364202|id_tratamiento=1|f_elaboracion=2026-04-14,Fecha fin (2026-04-10) anterior a fecha inicio (2026-04-15),Rechazado por regla f_fin >= f_inicio y registrado en etl.rechazos
+prescribe,ci_medico=12500003|ci_pac=20364203|id_tratamiento=2|f_elaboracion=2026-08-19,Fecha fin (2026-08-18) anterior a fecha inicio (2026-08-20),Rechazado por regla f_fin >= f_inicio y registrado en etl.rechazos
+practica,ci_pac=20364211|id_intervencion=1|f=2026-05-29|ingreso=10338,PRACTICA.riesgo es NULL,Corregido a 'Desconocido' y registrado en etl.calidad_log
+practica,ci_pac=20364221|id_intervencion=1|f=2026-03-13|ingreso=10348,"Fila asistente (ci_medico=12500010) con costo=6744.10 y duracion=7.58 distintos a la fila responsable (6294.10, 6.08)",Corregido tomando las medidas de la fila es_responsable=TRUE y registrado en etl.calidad_log
+detalle_factura,nro_factura=500009|nro_linea=2,Línea de factura con monto negativo (-150.00),Rechazada por regla monto >= 0 y registrada en etl.rechazos

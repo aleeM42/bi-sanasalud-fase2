@@ -1,0 +1,11 @@
+id_intervencion,descripcion,tipo
+1,Angioplastia Coronaria Percutánea,Cardiovascular
+2,Colecistectomía Laparoscópica,Cirugía Abdominal
+3,Apendicectomía de Urgencia,Cirugía Abdominal
+4,Artroscopia de Rodilla,Ortopédica
+5,Osteosíntesis de Fractura Femoral,Ortopédica
+6,Toracoscopia Diagnóstica y Terapéutica,Torácica
+7,Cesárea Segmentaria,Obstétrica
+8,Histerectomía Laparoscópica,Ginecológica
+9,Craneotomía Descompresiva,Neurocirugía
+10,Herniorrafia Inguinal,Cirugía Ambulatoria

@@ -1,0 +1,9 @@
+id_especialidad,descripcion,costo_operativo_diario_cama
+1,Cardiología,180.0
+2,Cirugía General,160.0
+3,Medicina Interna,120.0
+4,Traumatología,195.0
+5,Neumonología,140.0
+6,Pediatría,110.0
+7,Ginecología y Obstetricia,155.0
+8,Neurología,210.0

@@ -1,0 +1,288 @@
+erDiagram
+    aplica {
+        integer id_medicina PK
+        integer id_tratamiento PK
+        integer cant_dias
+        date f_inicio
+        date f_fin
+        numeric dosis_diaria
+    }
+    area {
+        integer id_area PK
+        integer id_especialidad
+        bigint ci_medico_encargado
+        integer piso
+        integer pasillo
+        numeric costo_operativo_diario_cama
+    }
+    aseguradora {
+        integer id_aseguradora PK
+        varchar codigo
+        varchar nombre
+        varchar rif
+    }
+    cama {
+        integer id_number_cama PK
+        integer id_area_hospital
+    }
+    ciudad {
+        integer id_ciudad PK
+        varchar nombre
+        integer id_estado
+    }
+    detalle_factura {
+        integer nro_factura PK
+        integer nro_linea PK
+        integer id_tipo_servicio
+        bigint ci_pac
+        bigint ci_medico
+        integer number_ingreso
+        date f_servicio
+        integer id_diagn
+        integer id_tratamiento
+        integer id_intervencion
+        integer id_number_cama
+        numeric cantidad
+        numeric precio_unitario
+        numeric monto
+    }
+    diagn {
+        integer id_diagn PK
+        varchar tipo
+        varchar nombre
+        varchar descripcion
+        numeric costo
+        numeric costo_operativo
+    }
+    efecto_secundario {
+        integer id_efecto PK
+        varchar descripcion
+        varchar gravedad
+    }
+    efecto_tratamiento_paciente {
+        bigint ci_medico PK
+        bigint ci_pac PK
+        integer id_tratamiento PK
+        date f_elaboracion PK
+        integer id_efecto PK
+        date f_registro
+    }
+    especialidad {
+        integer id_especialidad PK
+        varchar descripcion
+    }
+    estado {
+        integer id_estado PK
+        varchar nombre
+    }
+    estado_civil {
+        integer id_estado_civil PK
+        varchar descripcion
+    }
+    factura {
+        integer nro_factura PK
+        integer number_ingreso
+        bigint ci_pac
+        varchar tipo_cliente
+        integer id_aseguradora
+        date f_emision
+        date f_vencimiento
+        date f_envio_aseguradora
+        date f_aprobacion
+        date f_pago
+        varchar estado
+        numeric monto_total
+    }
+    intervencion {
+        integer id_intervencion PK
+        varchar descripcion
+        varchar tipo
+    }
+    log_cambios {
+        bigint id_cambio PK
+        text tabla
+        character operacion
+        jsonb fila_anterior
+        jsonb fila_nueva
+        timestamptz fecha_cambio
+        text usuario
+    }
+    medicina {
+        integer id_medicina PK
+        varchar nombre
+        varchar presentacion
+        varchar posologia
+        varchar efectos_secundarios
+        integer id_provee
+        numeric precio_unitario
+    }
+    medico {
+        bigint ci_medico PK
+        integer cod_colegio_medico
+        varchar nombre
+        varchar apellido
+        date f_nacimiento
+        date f_contratacion
+        integer id_sx
+        integer id_estado_civil
+        integer id_especialidad
+        integer id_ciudad
+    }
+    ocupa {
+        bigint ci_pac PK
+        integer id_number_cama PK
+        date f_inicio PK
+        integer number_ingreso
+        integer cantidad_dias
+        integer dias_cubiertos_seguro
+        numeric costo_diario
+        varchar status
+    }
+    pac {
+        bigint ci_pac PK
+        varchar nombre
+        varchar apellido
+        date f_nacimiento
+        varchar tipo_sangre
+        varchar nacionalidad
+        integer id_estado_civil
+        integer id_sx
+        integer id_ciudad
+    }
+    personal_sanitario {
+        bigint ci_personal PK
+        varchar nombre
+        varchar apellido
+        varchar funcion
+        integer id_area
+    }
+    poliza {
+        integer id_poliza PK
+        bigint ci_pac
+        integer id_aseguradora
+        varchar tipo_poliza
+        varchar es_titular
+        varchar hospitalizacion
+        varchar cirugia
+        varchar maternidad
+        varchar radiografias
+        varchar examenes
+        varchar ambulancia
+        numeric monto_cobertura
+        varchar aprobada
+    }
+    practica {
+        bigint ci_medico PK
+        bigint ci_pac PK
+        integer id_intervencion PK
+        bigint ci_personal_sanitario PK
+        date f PK
+        integer number_ingreso
+        varchar riesgo
+        numeric duracion
+        numeric gasto_equipos
+        numeric costo
+        numeric honorario_equipo
+        boolean es_responsable
+    }
+    prescribe {
+        bigint ci_medico PK
+        bigint ci_pac PK
+        integer id_tratamiento PK
+        integer number_ingreso
+        date f_elaboracion PK
+        date f_inicio
+        date f_fin
+        integer cant_dias
+    }
+    provee {
+        integer id_provee PK
+        varchar nombre
+        varchar rif
+        varchar telefono
+        varchar fax
+        integer id_tipo
+        integer id_ciudad
+        varchar direccion
+    }
+    realiza {
+        bigint ci_medico PK
+        bigint ci_pac PK
+        integer id_diagn PK
+        integer number_ingreso
+        date f_elaboracion PK
+    }
+    sx {
+        integer id_sx PK
+        varchar descripcion
+    }
+    tiene {
+        bigint ci_medico PK
+        integer id_especialidad PK
+        integer anos_experiencia
+    }
+    tipo_provee {
+        integer id_tipo PK
+        varchar descripcion
+    }
+    tipo_servicio {
+        integer id_tipo_servicio PK
+        varchar descripcion
+    }
+    trabaja {
+        bigint id_medico PK
+        integer id_area PK
+        date f PK
+    }
+    tratamiento {
+        integer id_tratamiento PK
+        varchar descripcion
+        numeric costo
+    }
+    medicina ||--o{ aplica : fk
+    tratamiento ||--o{ aplica : fk
+    especialidad ||--o{ area : fk
+    medico ||--o{ area : fk
+    area ||--o{ cama : fk
+    estado ||--o{ ciudad : fk
+    cama ||--o{ detalle_factura : fk
+    diagn ||--o{ detalle_factura : fk
+    factura ||--o{ detalle_factura : fk
+    intervencion ||--o{ detalle_factura : fk
+    medico ||--o{ detalle_factura : fk
+    pac ||--o{ detalle_factura : fk
+    tipo_servicio ||--o{ detalle_factura : fk
+    tratamiento ||--o{ detalle_factura : fk
+    efecto_secundario ||--o{ efecto_tratamiento_paciente : fk
+    prescribe ||--o{ efecto_tratamiento_paciente : fk
+    aseguradora ||--o{ factura : fk
+    pac ||--o{ factura : fk
+    provee ||--o{ medicina : fk
+    ciudad ||--o{ medico : fk
+    especialidad ||--o{ medico : fk
+    estado_civil ||--o{ medico : fk
+    sx ||--o{ medico : fk
+    cama ||--o{ ocupa : fk
+    pac ||--o{ ocupa : fk
+    ciudad ||--o{ pac : fk
+    estado_civil ||--o{ pac : fk
+    sx ||--o{ pac : fk
+    area ||--o{ personal_sanitario : fk
+    aseguradora ||--o{ poliza : fk
+    pac ||--o{ poliza : fk
+    intervencion ||--o{ practica : fk
+    medico ||--o{ practica : fk
+    pac ||--o{ practica : fk
+    personal_sanitario ||--o{ practica : fk
+    medico ||--o{ prescribe : fk
+    pac ||--o{ prescribe : fk
+    tratamiento ||--o{ prescribe : fk
+    ciudad ||--o{ provee : fk
+    tipo_provee ||--o{ provee : fk
+    diagn ||--o{ realiza : fk
+    medico ||--o{ realiza : fk
+    pac ||--o{ realiza : fk
+    especialidad ||--o{ tiene : fk
+    medico ||--o{ tiene : fk
+    area ||--o{ trabaja : fk
+    medico ||--o{ trabaja : fk

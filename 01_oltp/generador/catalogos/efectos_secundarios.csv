@@ -1,0 +1,9 @@
+id_efecto,descripcion,gravedad
+1,Cefalea leve,LEVE
+2,Malestar gastrointestinal,LEVE
+3,Somnolencia persistente,MODERADO
+4,Erupción cutánea alérgica,MODERADO
+5,Hipotensión ortostática,MODERADO
+6,Taquicardia transitoria,MODERADO
+7,Reacción anafilactoide,GRAVE
+8,Alteración hepática leve,GRAVE

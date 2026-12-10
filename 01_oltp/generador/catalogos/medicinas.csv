@@ -1,0 +1,17 @@
+id_medicina,nombre,presentacion,posologia,efectos_secundarios,id_provee,precio_unitario
+1,Losartán Potásico 50 mg,Tabletas x 30,1 tableta cada 24 horas,"Mareo leve, fatiga",1,18.50
+2,Amlodipino 5 mg,Tabletas x 30,1 tableta diaria,"Edema en tobillos, cefalea",1,14.00
+3,Metformina 850 mg,Comprimidos x 30,1 comprimido cada 12 horas,"Náuseas, malestar gástrico",2,12.75
+4,Atorvastatina 20 mg,Tabletas x 30,1 tableta en la noche,Dolor muscular leve,2,24.00
+5,Amoxicilina + Ác. Clavulánico 875 mg,Comprimidos x 14,1 comprimido cada 12 horas,"Diarrea, erupción cutánea",3,32.50
+6,Azitromicina 500 mg,Tabletas x 6,1 tableta diaria por 5 días,Malestar abdominal,3,28.00
+7,Salbutamol Inhalador 100 mcg,Aerosol 200 dosis,2 inhalaciones cada 8 horas,"Temblor leve, taquicardia",4,35.00
+8,Budesonida 200 mcg,Inhalador nasal,1 aplicación cada 12 horas,Irritación faríngea,4,42.00
+9,Ibuprofeno 600 mg,Comprimidos x 20,1 comprimido cada 8 horas,Acidez estomacal,5,9.50
+10,Omeprazol 20 mg,Cápsulas x 28,1 cápsula en ayunas,Cefalea ocasional,5,11.20
+11,Ceftriaxona 1 g,Ampolla inyectable,1 ampolla cada 24 horas IV,"Dolor local, alergia cutánea",3,55.00
+12,Levetiracetam 500 mg,Tabletas x 30,1 tableta cada 12 horas,"Somnolencia, vértigo",4,68.00
+13,Clopidogrel 75 mg,Tabletas x 28,1 tableta diaria,Hematomas leves,1,45.00
+14,Dexametasona 4 mg,Ampolla inyectable,1 ampolla cada 12 horas,"Insomnio, hiperglucemia",6,19.00
+15,Ácido Fólico 5 mg,Tabletas x 30,1 tableta diaria,Rara reacción alérgica,6,7.50
+16,Acetaminofén Pediátrico 120 mg/5ml,Jarabe 120 ml,5 ml cada 6 horas,Hipersensibilidad rara,6,10.80

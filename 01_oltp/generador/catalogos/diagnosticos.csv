@@ -1,0 +1,17 @@
+id_diagn,tipo,nombre,descripcion,costo,costo_operativo
+1,Imagenología,Ecocardiograma Doppler,Evaluación ecocardiográfica transtorácica completa,420.00,210.00
+2,Electrofisiología,Electrocardiograma de Esfuerzo,Prueba ergométrica monitorizada de 12 derivaciones,310.00,145.00
+3,Imagenología,Tomografía Abdominal Contrastada,Estudio tomográfico preoperatorio de abdomen,580.00,320.00
+4,Laboratorio,Perfil Preoperatorio Integral,"Hematología, coagulación y química sanguínea",220.00,95.00
+5,Laboratorio,Panel Metabólico y Lipídico,"Evaluación de glucemia, HbA1c y perfil lipídico",190.00,85.00
+6,Clínico,Evaluación Integral de Hipertensión,Monitoreo ambulatorio de presión arterial 24h,260.00,130.00
+7,Imagenología,Resonancia Magnética Articular,Estudio de alta resolución de ligamentos y cartílago,480.00,560.00
+8,Imagenología,Radiografía Digital Osteoarticular,Proyecciones múltiples de extremidades,170.00,195.00
+9,Funcional,Espirometría con Broncodilatador,Evaluación de capacidad pulmonar y obstrucción aérea,240.00,115.00
+10,Imagenología,Radiografía de Tórax PA y Lateral,Evaluación parenquimatosa y pleural,195.00,90.00
+11,Laboratorio,Panel Infeccioso Pediátrico,Descarte viral y bacteriano en población infantil,165.00,75.00
+12,Clínico,Evaluación de Crecimiento y Desarrollo,Valoración antropométrica y nutricional completa,140.00,60.00
+13,Imagenología,Ultrasonido Obstétrico Morfológico,Evaluación ecográfica fetal de detalle,330.00,150.00
+14,Laboratorio,Citología y Perfil Hormonal,Tamizaje ginecológico preventivo,210.00,95.00
+15,Imagenología,Resonancia Magnética Cerebral,Neuroimagen estructural con contraste,520.00,640.00
+16,Electrofisiología,Electroencefalograma Digital,Registro de actividad eléctrica cerebral,290.00,330.00
