@@ -1,0 +1,19 @@
+# Entorno virtual y caché de Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secretos y configuración local
+.env
+
+# Registros temporales y empaquetado final
+*.log
+entrega/
+
+# Archivos de sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

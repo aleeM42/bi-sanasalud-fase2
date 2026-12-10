@@ -1,0 +1,24 @@
+# Alternativa Docker con PostgreSQL 17 (puerto host 5444)
+# Usar solo si no se dispone de PostgreSQL 18 local en el puerto 5432.
+services:
+  postgres:
+    image: postgres:17
+    container_name: sanasalud_bi_pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PGADMIN_PASSWORD:-postgres}
+      POSTGRES_DB: postgres
+      TZ: America/Caracas
+    ports:
+      - "5444:5432"
+    volumes:
+      - pgdata_sanasalud:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata_sanasalud:
