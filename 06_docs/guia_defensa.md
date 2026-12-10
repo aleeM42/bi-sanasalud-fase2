@@ -44,7 +44,7 @@
 ### Bloque 3 — Ciclo en vivo de DIMENSIÓN: INSERT → UPDATE → DELETE (~4 min)
 1. **INSERT:** abrir y ejecutar `01_oltp/demo_defensa/10_insert_dimension_paciente_poliza.sql` en pgAdmin (crea `PAC 99000001` "Paciente Demo Defensa" en Maracaibo + `POLIZA 990001`).
 2. Doble clic en `03_etl/ejecutar_etl_incremental.bat` → se observa `dw.dim_paciente: +1`, `dw.dim_poliza: +1`, `dw.dim_cliente: +1` en < 1 segundo.
-3. Ejecutar `91_verificar_dw.sql` en pgAdmin (o ir al Dashboard → **Explorador → Búsqueda en dimensiones**, pulsar **"Actualizar datos"** y buscar `99000001`): el paciente y su póliza aparecen en vivo.
+3. Ejecutar `91_verificar_dw.sql` en pgAdmin (o ir al Dashboard → **Explorador → Directorio de pacientes, pólizas y médicos**, pulsar **"Actualizar datos"** y buscar `99000001`): el paciente y su póliza aparecen en vivo.
 4. **UPDATE:** ejecutar `20_update_dimension.sql` en pgAdmin (cambia ciudad de Maracaibo a Caracas y `aprobada` de `'SI'` a `'NO'`). Correr `ejecutar_etl_incremental.bat` → `dw.dim_paciente: 1 actualizado`, `dw.dim_poliza: 1 actualizado`. Verificar en `91_verificar_dw.sql` y en el Dashboard.
 5. **DELETE:** ejecutar `30_delete_dimension.sql` en pgAdmin (borra póliza y paciente demo). Correr `ejecutar_etl_incremental.bat` → `dw.dim_paciente: 1 eliminado`, `dw.dim_poliza: 1 eliminado`, `dw.dim_cliente: 1 eliminado`. Ejecutar `91_verificar_dw.sql`: desaparecieron del DW y quedaron auditados en `etl.registros_eliminados`.
 6. *(Opcional si la profesora pide médico)*: repetir el ciclo con `11_insert_dimension_medico.sql` → `20` → `30`.

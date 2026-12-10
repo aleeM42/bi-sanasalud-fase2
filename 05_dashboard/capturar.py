@@ -67,7 +67,7 @@ def capturar_todas() -> list[Path]:
 
             def _esperar_render_streamlit() -> None:
                 page.wait_for_selector('[data-testid="stAppViewContainer"]', timeout=25000)
-                page.wait_for_selector(".banner-vivo", timeout=25000)
+                page.wait_for_selector(".topbar-apple", timeout=25000)
                 # Esperar a que desaparezca el spinner de ejecución si está activo
                 try:
                     page.wait_for_selector('[data-testid="stStatusWidget"]', state="hidden", timeout=15000)
@@ -103,10 +103,10 @@ def capturar_todas() -> list[Path]:
             generadas.append(out_f1)
             print(f"[F6] Capturada (filtro 1): {out_f1.name}")
 
-            # Captura adicional 2 con filtro aplicado: Explorador -> pestaña Búsqueda en dimensiones con '20364201'
+            # Captura adicional 2 con filtro aplicado: Explorador -> pestaña Directorio de pacientes con '20364201'
             page.goto(f"{BASE_URL}/Explorador", wait_until="domcontentloaded", timeout=30000)
             _esperar_render_streamlit()
-            tab_btn = page.get_by_role("tab", name="Búsqueda en dimensiones (Defensa en vivo)")
+            tab_btn = page.get_by_role("tab", name="Directorio de pacientes, pólizas y médicos")
             if tab_btn.count() > 0:
                 tab_btn.click()
                 page.wait_for_timeout(1500)

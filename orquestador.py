@@ -212,7 +212,7 @@ def cmd_zip(_args: argparse.Namespace) -> None:
     excluir_dirs = {".venv", "__pycache__", ".git", ".pytest_cache", "entrega"}
     excluir_archivos = {".env"}
 
-    carpetas_incluir = ["01_oltp", "02_dwh", "03_etl", "04_validacion", "05_dashboard", "06_docs"]
+    carpetas_incluir = [".streamlit", "01_oltp", "02_dwh", "03_etl", "04_validacion", "05_dashboard", "06_docs"]
     archivos_raiz = ["README.md", "orquestador.py", "requirements.txt", ".env.example", "docker-compose.yml", ".gitignore"]
 
     count = 0

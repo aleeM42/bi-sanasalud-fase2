@@ -1,4 +1,4 @@
-"""Página principal del Dashboard: Resumen Ejecutivo (8 KPIs + 2 gráficos clave)."""
+"""Página principal del Portal Analítico: Resumen Ejecutivo de Hospital SanaSalud."""
 
 from __future__ import annotations
 
@@ -16,14 +16,13 @@ estilos.render_encabezado_vivo(ultima)
 opciones = consultas.obtener_opciones_filtros()
 filtros = estilos.render_barra_lateral(opciones)
 
-st.title("Resumen Ejecutivo — Hospital SanaSalud")
+st.title("Resumen Ejecutivo")
 st.caption(
-    f"Período activo: {filtros['fecha_ini'].strftime('%d/%m/%Y')} al {filtros['fecha_fin'].strftime('%d/%m/%Y')} · "
-    f"Corte cobranza: {filtros['fecha_corte'].strftime('%d/%m/%Y')} · "
+    f"Período: {filtros['fecha_ini'].strftime('%d/%m/%Y')} al {filtros['fecha_fin'].strftime('%d/%m/%Y')} · "
+    f"Corte de cobranza: {filtros['fecha_corte'].strftime('%d/%m/%Y')} · "
     f"Corte epidemiológico: {filtros['corte_epi'].strftime('%d/%m/%Y')}"
 )
 
-# Cargar vistas filtradas en grano fino (nunca promediar ratios precalculados)
 df1 = consultas.filtrar_df(consultas.cargar_vista("v_ind1"), filtros, "fecha", "especialidad_principal", "region_paciente", "estado_paciente")
 df2 = consultas.filtrar_df(consultas.cargar_vista("v_ind2"), filtros, "fecha", "especialidad_principal", "region_paciente", "estado_paciente")
 df3 = consultas.filtrar_df(consultas.cargar_vista("v_ind3"), filtros, "fecha_elaboracion", "especialidad_principal", "region_paciente", "estado_paciente")
@@ -54,10 +53,9 @@ def _delta_semestres(df: pd.DataFrame, col_num: str, col_den: str | None = None,
         return None
     diff_pct = (v2 - v1) / abs(v1) * 100.0
     signo = "+" if diff_pct >= 0 else ""
-    return f"{signo}{estilos.fmt_es(diff_pct, 1, '%')} S2 vs S1"
+    return f"{signo}{estilos.fmt_es(diff_pct, 1, '%')} vs 1.er semestre"
 
 
-# --- Cálculo de los 8 KPIs ---
 kpi1 = float(df1["costo_diagnostico"].sum()) / float(df1["cantidad"].sum()) if not df1.empty and df1["cantidad"].sum() > 0 else 0.0
 pac_tot2 = df2["ci_pac"].nunique() if not df2.empty else 0
 pac_com2 = df2[df2["tiene_comorbilidad"]]["ci_pac"].nunique() if not df2.empty else 0
@@ -87,109 +85,136 @@ else:
     kpi8 = 0.0
     alarma_tot8 = 0.0
 
-# --- Fila 1 de KPIs (Ind. 1–4) ---
+# --- Fila 1: Indicadores clínicos ---
 r1 = st.columns(4)
 r1[0].metric(
-    "Ind. 1 · Costo prom. diagnóstico",
+    "Costo promedio de diagnóstico",
     estilos.fmt_es(kpi1, 2, " Bs."),
     delta=_delta_semestres(df1, "costo_diagnostico", "cantidad"),
-    help="Fórmula: Σ costo_diagnostico ÷ Σ cantidad (hecho_diagnostico).",
+    help="Fórmula: suma del costo de diagnósticos dividida entre el total de diagnósticos realizados.",
 )
 r1[1].metric(
-    "Ind. 2 · Comorbilidad previa",
+    "Comorbilidad previa (HTA / Diabetes)",
     estilos.fmt_es(kpi2, 1, " %"),
     delta=f"{pac_com2} de {pac_tot2} pacientes",
     delta_color="off",
-    help="Fórmula: pacientes distintos con HTA o diabetes='SI' ÷ pacientes distintos diagnosticados × 100.",
+    help="Fórmula: pacientes diagnosticados con hipertensión o diabetes confirmada entre total de pacientes diagnosticados × 100.",
 )
 r1[2].metric(
-    "Ind. 3 · Costo tratamientos",
+    "Gasto total en tratamientos",
     estilos.fmt_es(kpi3, 2, " Bs."),
     delta=f"{n_presc} prescripciones",
     delta_color="off",
-    help="Fórmula: Σ (costo_tratamiento × factor_ponderacion por costo de protocolo, C6).",
+    help="Fórmula: suma del costo de tratamientos ponderado por la participación de cada medicamento en su protocolo.",
 )
 r1[3].metric(
-    "Ind. 4 · Costo prom. intervención",
+    "Costo promedio de intervención",
     estilos.fmt_es(kpi4_costo, 2, " Bs."),
-    delta=f"{estilos.fmt_es(kpi4_dur, 2, ' h')} prom. ({int(df4['cantidad'].sum()) if not df4.empty else 0} ep.)",
+    delta=f"{estilos.fmt_es(kpi4_dur, 2, ' h')} prom. ({int(df4['cantidad'].sum()) if not df4.empty else 0} cirugías)",
     delta_color="off",
-    help="Fórmula: Σ costo ÷ Σ cantidad y Σ duracion_horas ÷ Σ cantidad (un episodio por fila).",
+    help="Fórmula: costo y duración promedio por episodio quirúrgico.",
 )
 
-# --- Fila 2 de KPIs (Ind. 5–8) ---
+# --- Fila 2: Indicadores financieros, pólizas y salud pública ---
 r2 = st.columns(4)
 r2[0].metric(
-    "Ind. 5 · Relación Ingresos / Egresos",
+    "Relación ingresos / egresos",
     estilos.fmt_es(kpi5, 2, "x"),
     delta=_delta_semestres(df5, "monto_linea", "monto_egreso"),
-    help="Fórmula: Σ monto_linea ÷ Σ monto_egreso sobre el mismo conjunto de líneas (C8).",
+    help="Fórmula: ingresos facturados entre egresos operativos asociados sobre el mismo conjunto de servicios.",
 )
 r2[1].metric(
-    "Ind. 6 · Facturas pend. > 60 días",
+    "Cartera pendiente > 60 días",
     estilos.fmt_es(kpi6, 1, " %"),
-    delta=f"{len(pend6)} pendientes al corte",
+    delta=f"{len(pend6)} facturas pendientes",
     delta_color="off",
-    help="Fórmula: facturas pendientes con (fecha_corte − fecha_emision) > 60 ÷ facturas pendientes × 100.",
+    help="Fórmula: facturas pendientes con más de 60 días desde su emisión respecto al total de facturas pendientes al corte.",
 )
 r2[2].metric(
-    "Ind. 7 · Cobertura quirúrgica efectiva",
+    "Cobertura quirúrgica efectiva",
     estilos.fmt_es(kpi7, 1, " %"),
-    delta=f"{int(df7['linea_base'].sum()) if not df7.empty else 0} líneas base",
+    delta=f"{int(df7['linea_base'].sum()) if not df7.empty else 0} servicios evaluados",
     delta_color="off",
-    help="Fórmula: líneas de intervención con póliza cirugía='SI' y aprobada='SI' ÷ líneas base × 100 (C10).",
+    help="Fórmula: servicios quirúrgicos con póliza aprobada y cobertura de cirugía activa entre el total de servicios de asegurados × 100.",
 )
 r2[3].metric(
-    "Ind. 8 · Tasa alarma epidemiológica",
+    "Tasa de alarma epidemiológica",
     estilos.fmt_es(kpi8, 2, " /100k"),
-    delta=f"{int(alarma_tot8)} casos en ALARMA",
+    delta=f"{int(alarma_tot8)} casos en alerta",
     delta_color="off",
-    help="Fórmula: Σ cant_casos en ALARMA del corte seleccionado ÷ población × 100.000 (C7, semiaditiva).",
+    help="Fórmula: casos en situación de alarma en el corte seleccionado entre población total × 100.000 habitantes.",
 )
 
-st.markdown("---")
+st.markdown("<div style='height: 0.6rem;'></div>", unsafe_allow_html=True)
 
-# --- 2 Gráficos ejecutivos clave ---
+# --- 2 Gráficos ejecutivos en tarjetas limpias ---
 col_g1, col_g2 = st.columns(2)
 
 with col_g1:
-    if not df5.empty:
-        g_esp = (
-            df5.groupby("especialidad_principal", as_index=False)[["monto_linea", "monto_egreso"]]
-            .sum()
-            .sort_values("monto_linea", ascending=False)
+    with st.container(border=True):
+        estilos.encabezado_grafico(
+            "Balance financiero por especialidad",
+            "Comparación directa entre ingresos facturados y egresos operativos (Bs.)",
         )
-        g_esp["relacion"] = g_esp["monto_linea"] / g_esp["monto_egreso"].replace(0, pd.NA)
-        fig1 = go.Figure()
-        fig1.add_trace(go.Bar(name="Ingresos (Bs.)", x=g_esp["especialidad_principal"], y=g_esp["monto_linea"], marker_color=estilos.PALETA["primario"]))
-        fig1.add_trace(go.Bar(name="Egresos (Bs.)", x=g_esp["especialidad_principal"], y=g_esp["monto_egreso"], marker_color=estilos.PALETA["acento"]))
-        fig1.update_layout(barmode="group", yaxis_title="Bolívares (Bs.)", xaxis_tickangle=-25)
-        estilos.aplicar_layout_plotly(fig1, "¿Qué especialidades generan mayores ingresos frente a sus egresos?")
-        st.plotly_chart(fig1, use_container_width=True)
-    else:
-        st.info("Sin datos de facturación para los filtros seleccionados.")
+        if not df5.empty:
+            g_esp = (
+                df5.groupby("especialidad_principal", as_index=False)[["monto_linea", "monto_egreso"]]
+                .sum()
+                .sort_values("monto_linea", ascending=False)
+            )
+            fig1 = go.Figure()
+            fig1.add_trace(
+                go.Bar(
+                    name="Ingresos",
+                    x=g_esp["especialidad_principal"],
+                    y=g_esp["monto_linea"],
+                    marker_color=estilos.PALETA["primario"],
+                    marker_cornerradius=5,
+                )
+            )
+            fig1.add_trace(
+                go.Bar(
+                    name="Egresos",
+                    x=g_esp["especialidad_principal"],
+                    y=g_esp["monto_egreso"],
+                    marker_color=estilos.PALETA["acento"],
+                    marker_cornerradius=5,
+                )
+            )
+            fig1.update_layout(barmode="group", yaxis_title="Bolívares (Bs.)", xaxis_tickangle=-25)
+            estilos.aplicar_layout_plotly(fig1, alto=380, mostrar_leyenda=True, margen_bottom=92, leyenda_y=-0.34)
+            st.plotly_chart(fig1, use_container_width=True, config={"displayModeBar": False})
+        else:
+            st.info("Sin datos de facturación para los filtros seleccionados.")
 
 with col_g2:
-    if not df5.empty:
-        g_mes = (
-            df5.groupby("anio_mes", as_index=False)[["monto_linea", "monto_egreso", "margen"]]
-            .sum()
-            .sort_values("anio_mes")
+    with st.container(border=True):
+        estilos.encabezado_grafico(
+            "Evolución mensual de ingresos, egresos y margen",
+            "Tendencia operativa del hospital durante el período seleccionado",
         )
-        fig2 = px.line(
-            g_mes,
-            x="anio_mes",
-            y=["monto_linea", "monto_egreso", "margen"],
-            markers=True,
-            color_discrete_map={
-                "monto_linea": estilos.PALETA["primario"],
-                "monto_egreso": estilos.PALETA["alerta"],
-                "margen": estilos.PALETA["exito"],
-            },
-            labels={"anio_mes": "Año-Mes", "value": "Bolívares (Bs.)", "variable": "Concepto"},
-        )
-        fig2.for_each_trace(lambda t: t.update(name={"monto_linea": "Ingresos", "monto_egreso": "Egresos", "margen": "Margen neto"}[t.name]))
-        estilos.aplicar_layout_plotly(fig2, "¿Cómo evolucionan los ingresos, egresos y el margen mensual?")
-        st.plotly_chart(fig2, use_container_width=True)
-    else:
-        st.info("Sin datos mensuales para los filtros seleccionados.")
+        if not df5.empty:
+            g_mes = (
+                df5.groupby("anio_mes", as_index=False)[["monto_linea", "monto_egreso", "margen"]]
+                .sum()
+                .sort_values("anio_mes")
+            )
+            fig2 = px.line(
+                g_mes,
+                x="anio_mes",
+                y=["monto_linea", "monto_egreso", "margen"],
+                markers=True,
+                color_discrete_map={
+                    "monto_linea": estilos.PALETA["primario"],
+                    "monto_egreso": estilos.PALETA["alerta"],
+                    "margen": estilos.PALETA["exito"],
+                },
+                labels={"anio_mes": "Mes", "value": "Bolívares (Bs.)", "variable": ""},
+            )
+            fig2.update_traces(line=dict(width=2.6), marker=dict(size=7))
+            nombres_tr = {"monto_linea": "Ingresos", "monto_egreso": "Egresos", "margen": "Margen neto"}
+            fig2.for_each_trace(lambda t: t.update(name=nombres_tr.get(t.name, t.name)))
+            estilos.aplicar_layout_plotly(fig2, alto=380, mostrar_leyenda=True, margen_bottom=72, leyenda_y=-0.22)
+            st.plotly_chart(fig2, use_container_width=True, config={"displayModeBar": False})
+        else:
+            st.info("Sin datos mensuales para los filtros seleccionados.")
