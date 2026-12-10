@@ -303,6 +303,12 @@ def ejecutar_etl(modo: str) -> tuple[int, dict[str, dict[str, int]]]:
 
     # Guardar bitácora y reporte de calidad
     config.BITACORAS_DIR.mkdir(parents=True, exist_ok=True)
+    config.REPORTES_DIR.mkdir(parents=True, exist_ok=True)
+    if modo_upper == "INICIAL":
+        for old_rep in config.REPORTES_DIR.glob("reporte_calidad_*"):
+            old_rep.unlink(missing_ok=True)
+        for old_log in config.BITACORAS_DIR.glob("etl_*.log"):
+            old_log.unlink(missing_ok=True)
     log_path = config.BITACORAS_DIR / f"etl_{modo_upper.lower()}_run_{run_id}.log"
     log_path.write_text(tabla_txt + "\n", encoding="utf-8")
 
