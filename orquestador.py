@@ -211,9 +211,13 @@ def cmd_zip(_args: argparse.Namespace) -> None:
 
     excluir_dirs = {".venv", "__pycache__", ".git", ".pytest_cache", "entrega"}
     excluir_archivos = {".env"}
+    excluir_rutas = {
+        "06_docs/guia_defensa.md",
+        "06_docs/arquitectura_solucion.png",
+    }
 
     carpetas_incluir = [".streamlit", "01_oltp", "02_dwh", "03_etl", "04_validacion", "05_dashboard", "06_docs"]
-    archivos_raiz = ["README.md", "orquestador.py", "requirements.txt", ".env.example", "docker-compose.yml", ".gitignore"]
+    archivos_raiz = ["README.md", "orquestador.py", "requirements.txt", ".env.example", "docker-compose.yml"]
 
     count = 0
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -232,8 +236,10 @@ def cmd_zip(_args: argparse.Namespace) -> None:
                     if file in excluir_archivos or file.endswith((".pyc", ".pyo")):
                         continue
                     full = Path(root) / file
-                    rel = full.relative_to(BASE_DIR)
-                    zf.write(full, arcname=str(rel))
+                    rel_posix = full.relative_to(BASE_DIR).as_posix()
+                    if rel_posix in excluir_rutas:
+                        continue
+                    zf.write(full, arcname=rel_posix)
                     count += 1
 
     size_mb = zip_path.stat().st_size / (1024 * 1024)
