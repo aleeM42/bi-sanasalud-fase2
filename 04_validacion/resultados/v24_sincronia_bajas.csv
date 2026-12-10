@@ -1,0 +1,9 @@
+chequeo,discrepancias
+dim_paciente_huerfanos_en_dw,0
+pac_faltantes_en_dw,0
+dim_medico_huerfanos_en_dw,0
+medico_faltantes_en_dw,0
+dim_poliza_oltp_huerfanos_en_dw,0
+hecho_diagnostico_huerfanos_en_dw,0
+hecho_tratamiento_huerfanos_en_dw,0
+hecho_factura_ciclo_huerfanos_en_dw,0

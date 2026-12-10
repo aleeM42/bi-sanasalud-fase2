@@ -1,0 +1,23 @@
+hecho,fk_col,n_menos_1,total
+hecho_diagnostico,sk_area,0,192
+hecho_diagnostico,sk_diagnostico,0,192
+hecho_diagnostico,sk_estado_paciente,0,192
+hecho_diagnostico,sk_historia_medica,47,192
+hecho_diagnostico,sk_medico,0,192
+hecho_diagnostico,sk_paciente,0,192
+hecho_factura_ciclo,sk_fecha_aprobacion (-1 pend / -2 N/A),389,486
+hecho_factura_ciclo,sk_fecha_envio (-1 pend / -2 N/A),375,486
+hecho_factura_ciclo,sk_fecha_pago (-1 pend),220,486
+hecho_facturacion_linea,sk_area,0,486
+hecho_facturacion_linea,sk_poliza_principal,284,486
+hecho_facturacion_linea,sk_poliza_secundaria,257,486
+hecho_intervencion,sk_area,0,72
+hecho_intervencion,sk_historia_medica,18,72
+hecho_intervencion,sk_medico_responsable,0,72
+hecho_intervencion,sk_paciente,0,72
+hecho_intervencion,sk_riesgo,1,72
+hecho_tratamiento,sk_area,0,151
+hecho_tratamiento,sk_grupo_efecto,93,151
+hecho_tratamiento,sk_historia_medica,41,151
+hecho_tratamiento,sk_medico,0,151
+hecho_tratamiento,sk_paciente,0,151
