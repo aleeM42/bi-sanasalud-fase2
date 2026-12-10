@@ -1,0 +1,127 @@
+erDiagram
+    hecho_diagnostico {
+        integer sk_hecho_diagnostico PK
+        text nk_origen
+        integer sk_paciente
+        integer sk_historia_medica
+        integer sk_medico
+        integer sk_area
+        integer sk_estado_paciente
+        integer sk_fecha
+        integer sk_diagnostico
+        integer nro_ingreso
+        numeric costo_diagnostico
+        integer cantidad
+    }
+    dim_paciente {
+        integer sk_paciente PK
+        bigint ci_pac
+        varchar cedula_formateada
+        varchar nombre
+        varchar apellido
+        varchar nombre_completo
+        varchar sexo
+        varchar estado_civil
+        varchar nacionalidad
+        date f_nacimiento
+        varchar banda_etaria
+        varchar tipo_sangre
+        varchar ciudad
+        varchar estado
+        varchar region
+        varchar hipertenso
+        varchar artritis
+        varchar osteoporosis
+        varchar diabetes
+        boolean tiene_historia
+        boolean tiene_poliza
+    }
+    dim_historia_medica {
+        integer sk_historia_medica PK
+        bigint ci_pac
+        integer nro_historia
+        date fecha_registro
+        boolean fecha_imputada
+        integer edad_registrada
+        numeric peso_actual
+        numeric peso_ideal
+        numeric diferencia_peso
+        varchar tension_texto
+        integer tension_sistolica
+        integer tension_diastolica
+        varchar categoria_tension
+        varchar fumador
+        varchar prob_respiratorios
+        date fecha_ini_vigencia
+        date fecha_fin_vigencia
+        boolean vigente
+    }
+    dim_medico {
+        integer sk_medico PK
+        bigint ci_medico
+        integer cod_colegio_medico
+        varchar nombre
+        varchar apellido
+        varchar nombre_completo
+        varchar sexo
+        varchar estado_civil
+        date f_nacimiento
+        date f_contratacion
+        varchar especialidad_principal
+        varchar ciudad
+        varchar estado
+        varchar region
+    }
+    dim_area {
+        integer sk_area PK
+        integer id_area
+        varchar nombre_area
+        varchar especialidad_area
+        integer piso
+        integer pasillo
+        bigint ci_medico_encargado
+        varchar medico_encargado
+    }
+    dim_estado {
+        integer sk_estado PK
+        integer id_estado
+        varchar nombre_estado
+        varchar region
+        varchar pais
+        varchar capital
+        numeric latitud
+        numeric longitud
+        integer poblacion
+        boolean poblacion_sospechosa
+        varchar fuente_poblacion
+    }
+    dim_fecha {
+        integer sk_fecha PK
+        date fecha
+        integer dia
+        integer dia_semana_num
+        varchar dia_semana_nombre
+        integer semana_anio
+        integer mes_num
+        varchar mes_nombre
+        varchar anio_mes
+        integer trimestre
+        varchar nombre_trimestre
+        integer semestre
+        integer anio
+        boolean es_fin_semana
+    }
+    dim_diagnostico {
+        integer sk_diagnostico PK
+        integer id_diagn
+        varchar tipo
+        varchar nombre
+        varchar descripcion
+    }
+    dim_area ||--o{ hecho_diagnostico : sk_area
+    dim_diagnostico ||--o{ hecho_diagnostico : sk_diagnostico
+    dim_estado ||--o{ hecho_diagnostico : sk_estado_paciente
+    dim_fecha ||--o{ hecho_diagnostico : sk_fecha
+    dim_historia_medica ||--o{ hecho_diagnostico : sk_historia_medica
+    dim_medico ||--o{ hecho_diagnostico : sk_medico
+    dim_paciente ||--o{ hecho_diagnostico : sk_paciente

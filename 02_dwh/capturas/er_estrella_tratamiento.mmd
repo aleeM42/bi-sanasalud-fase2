@@ -1,0 +1,159 @@
+erDiagram
+    hecho_tratamiento {
+        integer sk_hecho_tratamiento PK
+        text nk_origen
+        integer sk_paciente
+        integer sk_historia_medica
+        integer sk_medico
+        integer sk_area
+        integer sk_fecha_elaboracion
+        integer sk_fecha_inicio
+        integer sk_fecha_fin
+        integer sk_tratamiento
+        integer sk_grupo_efecto
+        integer nro_ingreso
+        numeric costo_tratamiento
+        integer cant_dias
+        integer cantidad
+    }
+    dim_paciente {
+        integer sk_paciente PK
+        bigint ci_pac
+        varchar cedula_formateada
+        varchar nombre
+        varchar apellido
+        varchar nombre_completo
+        varchar sexo
+        varchar estado_civil
+        varchar nacionalidad
+        date f_nacimiento
+        varchar banda_etaria
+        varchar tipo_sangre
+        varchar ciudad
+        varchar estado
+        varchar region
+        varchar hipertenso
+        varchar artritis
+        varchar osteoporosis
+        varchar diabetes
+        boolean tiene_historia
+        boolean tiene_poliza
+    }
+    dim_historia_medica {
+        integer sk_historia_medica PK
+        bigint ci_pac
+        integer nro_historia
+        date fecha_registro
+        boolean fecha_imputada
+        integer edad_registrada
+        numeric peso_actual
+        numeric peso_ideal
+        numeric diferencia_peso
+        varchar tension_texto
+        integer tension_sistolica
+        integer tension_diastolica
+        varchar categoria_tension
+        varchar fumador
+        varchar prob_respiratorios
+        date fecha_ini_vigencia
+        date fecha_fin_vigencia
+        boolean vigente
+    }
+    dim_medico {
+        integer sk_medico PK
+        bigint ci_medico
+        integer cod_colegio_medico
+        varchar nombre
+        varchar apellido
+        varchar nombre_completo
+        varchar sexo
+        varchar estado_civil
+        date f_nacimiento
+        date f_contratacion
+        varchar especialidad_principal
+        varchar ciudad
+        varchar estado
+        varchar region
+    }
+    dim_area {
+        integer sk_area PK
+        integer id_area
+        varchar nombre_area
+        varchar especialidad_area
+        integer piso
+        integer pasillo
+        bigint ci_medico_encargado
+        varchar medico_encargado
+    }
+    dim_fecha {
+        integer sk_fecha PK
+        date fecha
+        integer dia
+        integer dia_semana_num
+        varchar dia_semana_nombre
+        integer semana_anio
+        integer mes_num
+        varchar mes_nombre
+        varchar anio_mes
+        integer trimestre
+        varchar nombre_trimestre
+        integer semestre
+        integer anio
+        boolean es_fin_semana
+    }
+    dim_tratamiento {
+        integer sk_tratamiento PK
+        integer id_tratamiento
+        varchar descripcion
+        integer n_medicinas
+    }
+    bridge_tratamiento_medicina {
+        integer sk_tratamiento PK
+        integer sk_medicina PK
+        numeric dosis_diaria
+        integer cant_dias_protocolo
+        numeric costo_protocolo_medicina
+        numeric factor_ponderacion
+    }
+    dim_medicina {
+        integer sk_medicina PK
+        integer id_medicina
+        varchar nombre
+        varchar presentacion
+        varchar posologia
+        varchar efectos_secundarios_catalogo
+        varchar proveedor_nombre
+        varchar proveedor_rif
+        varchar tipo_proveedor
+        varchar proveedor_ciudad
+        varchar proveedor_estado
+    }
+    grupo_efecto {
+        integer sk_grupo_efecto PK
+        text clave_grupo
+        text descripcion_grupo
+        integer n_efectos
+    }
+    bridge_grupo_efecto {
+        integer sk_grupo_efecto PK
+        integer sk_efecto PK
+    }
+    dim_efecto_secundario {
+        integer sk_efecto PK
+        integer id_efecto
+        varchar descripcion
+        varchar gravedad
+    }
+    dim_efecto_secundario ||--o{ bridge_grupo_efecto : sk_efecto
+    grupo_efecto ||--o{ bridge_grupo_efecto : sk_grupo_efecto
+    dim_medicina ||--o{ bridge_tratamiento_medicina : sk_medicina
+    dim_tratamiento ||--o{ bridge_tratamiento_medicina : sk_tratamiento
+    dim_area ||--o{ hecho_tratamiento : sk_area
+    dim_fecha ||--o{ hecho_tratamiento : sk_fecha_elaboracion
+    dim_fecha ||--o{ hecho_tratamiento : sk_fecha_fin
+    dim_fecha ||--o{ hecho_tratamiento : sk_fecha_inicio
+    grupo_efecto ||--o{ hecho_tratamiento : sk_grupo_efecto
+    dim_historia_medica ||--o{ hecho_tratamiento : sk_historia_medica
+    dim_medico ||--o{ hecho_tratamiento : sk_medico
+    dim_paciente ||--o{ hecho_tratamiento : sk_paciente
+    dim_tratamiento ||--o{ hecho_tratamiento : sk_tratamiento

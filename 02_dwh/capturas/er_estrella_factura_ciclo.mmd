@@ -1,0 +1,83 @@
+erDiagram
+    hecho_factura_ciclo {
+        integer sk_hecho_factura_ciclo PK
+        text nk_origen
+        integer nro_factura
+        integer nro_ingreso
+        integer sk_paciente
+        integer sk_cliente
+        integer sk_estado_factura
+        integer sk_fecha_emision
+        integer sk_fecha_vencimiento
+        integer sk_fecha_envio
+        integer sk_fecha_aprobacion
+        integer sk_fecha_pago
+        numeric monto_total
+        numeric monto_pagado
+        numeric saldo_pendiente
+        integer cant_lineas
+        integer dias_emision_envio
+        integer dias_envio_aprobacion
+        integer dias_aprobacion_pago
+        integer dias_emision_pago
+        integer indicador_pagada
+        timestamptz fecha_ultima_actualizacion
+    }
+    dim_paciente {
+        integer sk_paciente PK
+        bigint ci_pac
+        varchar cedula_formateada
+        varchar nombre
+        varchar apellido
+        varchar nombre_completo
+        varchar sexo
+        varchar estado_civil
+        varchar nacionalidad
+        date f_nacimiento
+        varchar banda_etaria
+        varchar tipo_sangre
+        varchar ciudad
+        varchar estado
+        varchar region
+        varchar hipertenso
+        varchar artritis
+        varchar osteoporosis
+        varchar diabetes
+        boolean tiene_historia
+        boolean tiene_poliza
+    }
+    dim_cliente {
+        integer sk_cliente PK
+        varchar codigo
+        varchar tipo_cliente
+        varchar nombre_cliente
+    }
+    dim_estado_factura {
+        integer sk_estado_factura PK
+        varchar estado
+        boolean es_pendiente
+    }
+    dim_fecha {
+        integer sk_fecha PK
+        date fecha
+        integer dia
+        integer dia_semana_num
+        varchar dia_semana_nombre
+        integer semana_anio
+        integer mes_num
+        varchar mes_nombre
+        varchar anio_mes
+        integer trimestre
+        varchar nombre_trimestre
+        integer semestre
+        integer anio
+        boolean es_fin_semana
+    }
+    dim_cliente ||--o{ hecho_factura_ciclo : sk_cliente
+    dim_estado_factura ||--o{ hecho_factura_ciclo : sk_estado_factura
+    dim_fecha ||--o{ hecho_factura_ciclo : sk_fecha_aprobacion
+    dim_fecha ||--o{ hecho_factura_ciclo : sk_fecha_emision
+    dim_fecha ||--o{ hecho_factura_ciclo : sk_fecha_envio
+    dim_fecha ||--o{ hecho_factura_ciclo : sk_fecha_pago
+    dim_fecha ||--o{ hecho_factura_ciclo : sk_fecha_vencimiento
+    dim_paciente ||--o{ hecho_factura_ciclo : sk_paciente

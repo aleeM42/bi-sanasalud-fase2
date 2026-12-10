@@ -1,0 +1,123 @@
+erDiagram
+    hecho_facturacion_linea {
+        integer sk_hecho_facturacion_linea PK
+        text nk_origen
+        integer sk_paciente
+        integer sk_medico
+        integer sk_area
+        integer sk_cliente
+        integer sk_poliza_principal
+        integer sk_poliza_secundaria
+        integer sk_tipo_servicio
+        integer sk_fecha_emision
+        integer sk_fecha_servicio
+        integer nro_factura
+        integer nro_linea
+        integer nro_ingreso
+        integer nro_cama
+        numeric cantidad
+        numeric monto_linea
+        numeric monto_egreso
+        numeric margen
+    }
+    dim_paciente {
+        integer sk_paciente PK
+        bigint ci_pac
+        varchar cedula_formateada
+        varchar nombre
+        varchar apellido
+        varchar nombre_completo
+        varchar sexo
+        varchar estado_civil
+        varchar nacionalidad
+        date f_nacimiento
+        varchar banda_etaria
+        varchar tipo_sangre
+        varchar ciudad
+        varchar estado
+        varchar region
+        varchar hipertenso
+        varchar artritis
+        varchar osteoporosis
+        varchar diabetes
+        boolean tiene_historia
+        boolean tiene_poliza
+    }
+    dim_medico {
+        integer sk_medico PK
+        bigint ci_medico
+        integer cod_colegio_medico
+        varchar nombre
+        varchar apellido
+        varchar nombre_completo
+        varchar sexo
+        varchar estado_civil
+        date f_nacimiento
+        date f_contratacion
+        varchar especialidad_principal
+        varchar ciudad
+        varchar estado
+        varchar region
+    }
+    dim_area {
+        integer sk_area PK
+        integer id_area
+        varchar nombre_area
+        varchar especialidad_area
+        integer piso
+        integer pasillo
+        bigint ci_medico_encargado
+        varchar medico_encargado
+    }
+    dim_cliente {
+        integer sk_cliente PK
+        varchar codigo
+        varchar tipo_cliente
+        varchar nombre_cliente
+    }
+    dim_poliza {
+        integer sk_poliza PK
+        bigint cedula
+        varchar empresa_codigo
+        varchar empresa_nombre
+        varchar tipo_poliza
+        varchar es_titular
+        varchar hospitalizacion
+        varchar cirugia
+        varchar maternidad
+        varchar radiografias
+        varchar examenes
+        varchar ambulancia
+        numeric monto_cobertura
+        varchar aprobada
+        varchar origen
+    }
+    dim_tipo_servicio {
+        integer sk_tipo_servicio PK
+        varchar descripcion
+    }
+    dim_fecha {
+        integer sk_fecha PK
+        date fecha
+        integer dia
+        integer dia_semana_num
+        varchar dia_semana_nombre
+        integer semana_anio
+        integer mes_num
+        varchar mes_nombre
+        varchar anio_mes
+        integer trimestre
+        varchar nombre_trimestre
+        integer semestre
+        integer anio
+        boolean es_fin_semana
+    }
+    dim_area ||--o{ hecho_facturacion_linea : sk_area
+    dim_cliente ||--o{ hecho_facturacion_linea : sk_cliente
+    dim_fecha ||--o{ hecho_facturacion_linea : sk_fecha_emision
+    dim_fecha ||--o{ hecho_facturacion_linea : sk_fecha_servicio
+    dim_medico ||--o{ hecho_facturacion_linea : sk_medico
+    dim_paciente ||--o{ hecho_facturacion_linea : sk_paciente
+    dim_poliza ||--o{ hecho_facturacion_linea : sk_poliza_principal
+    dim_poliza ||--o{ hecho_facturacion_linea : sk_poliza_secundaria
+    dim_tipo_servicio ||--o{ hecho_facturacion_linea : sk_tipo_servicio

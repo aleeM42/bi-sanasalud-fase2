@@ -1,0 +1,53 @@
+erDiagram
+    hecho_epidemiologico {
+        integer sk_hecho_epi PK
+        text nk_origen
+        integer sk_estado
+        integer sk_enfermedad
+        integer sk_situacion
+        integer sk_fecha_carga
+        text archivo_origen
+        integer cant_casos
+    }
+    dim_estado {
+        integer sk_estado PK
+        integer id_estado
+        varchar nombre_estado
+        varchar region
+        varchar pais
+        varchar capital
+        numeric latitud
+        numeric longitud
+        integer poblacion
+        boolean poblacion_sospechosa
+        varchar fuente_poblacion
+    }
+    dim_enfermedad {
+        integer sk_enfermedad PK
+        varchar nombre_enfermedad
+    }
+    dim_situacion {
+        integer sk_situacion PK
+        varchar situacion
+        integer nivel_severidad
+    }
+    dim_fecha {
+        integer sk_fecha PK
+        date fecha
+        integer dia
+        integer dia_semana_num
+        varchar dia_semana_nombre
+        integer semana_anio
+        integer mes_num
+        varchar mes_nombre
+        varchar anio_mes
+        integer trimestre
+        varchar nombre_trimestre
+        integer semestre
+        integer anio
+        boolean es_fin_semana
+    }
+    dim_enfermedad ||--o{ hecho_epidemiologico : sk_enfermedad
+    dim_estado ||--o{ hecho_epidemiologico : sk_estado
+    dim_fecha ||--o{ hecho_epidemiologico : sk_fecha_carga
+    dim_situacion ||--o{ hecho_epidemiologico : sk_situacion
