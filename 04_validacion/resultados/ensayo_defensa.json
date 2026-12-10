@@ -1,0 +1,117 @@
+{
+  "estado": "PASS",
+  "pasos": [
+    {
+      "paso": "00_BASELINE",
+      "descripcion": "Reset previo y captura de línea base",
+      "estado": "PASS",
+      "detalle": "prescripciones=151, ind3_med12=13720.00"
+    },
+    {
+      "paso": "10_INSERT_PAC_POL",
+      "descripcion": "INSERT Paciente 99000001 + Póliza 990001",
+      "estado": "PASS",
+      "detalle": "dim_paciente=Paciente Demo Defensa (Maracaibo); dim_poliza=QUALITAS aprobada=SI"
+    },
+    {
+      "paso": "20_UPDATE_PAC_POL",
+      "descripcion": "UPDATE ciudad del paciente y aprobación de póliza",
+      "estado": "PASS",
+      "detalle": "ciudad=Caracas (Distrito Capital); poliza.aprobada=NO"
+    },
+    {
+      "paso": "30_DELETE_PAC_POL",
+      "descripcion": "DELETE Paciente + Póliza propagado y auditado",
+      "estado": "PASS",
+      "detalle": "dim_paciente=0, dim_poliza=0, auditados_run=2"
+    },
+    {
+      "paso": "11_INSERT_MEDICO",
+      "descripcion": "INSERT Médico 99000101 + TIENE + TRABAJA",
+      "estado": "PASS",
+      "detalle": "dim_medico=Médico Demo Defensa (Cardiología)"
+    },
+    {
+      "paso": "20_UPDATE_MEDICO",
+      "descripcion": "UPDATE especialidad principal del médico demo",
+      "estado": "PASS",
+      "detalle": "especialidad=Cirugía General"
+    },
+    {
+      "paso": "30_DELETE_MEDICO",
+      "descripcion": "DELETE Médico propagado y auditado",
+      "estado": "PASS",
+      "detalle": "dim_medico=0, auditados_run=1"
+    },
+    {
+      "paso": "40_INSERT_HECHO",
+      "descripcion": "INSERT Prescripción + Efecto + Factura 990001 y verificación en vistas del dashboard",
+      "estado": "PASS",
+      "detalle": "prescripciones +1; v_ind3 Levetiracetam +7.14% (13720.00 -> 14700.00); sk_fecha_pago=-1"
+    },
+    {
+      "paso": "50_UPDATE_PAGO",
+      "descripcion": "UPDATE Factura 990001 a PAGADA (instantánea acumulativa)",
+      "estado": "PASS",
+      "detalle": "sk_fecha_pago=20261212, indicador_pagada=1, dias_emision_pago=2"
+    },
+    {
+      "paso": "60_DELETE_HECHO",
+      "descripcion": "DELETE del hecho demo y retorno exacto a la línea base (conteos e indicadores)",
+      "estado": "PASS",
+      "detalle": "Conteos de las 10 tablas DW y los 8 indicadores idénticos a la línea base"
+    }
+  ],
+  "linea_base": {
+    "conteos": {
+      "dim_paciente": 36,
+      "dim_poliza": 32,
+      "dim_medico": 11,
+      "dim_cliente": 43,
+      "hecho_diagnostico": 192,
+      "hecho_tratamiento": 151,
+      "hecho_intervencion": 72,
+      "hecho_facturacion_linea": 486,
+      "hecho_factura_ciclo": 486,
+      "hecho_epidemiologico": 14
+    },
+    "indicadores": {
+      "ind1_costo_prom_diag": 293.0729,
+      "ind2_pct_comorbilidad": 54.2857,
+      "ind3_costo_trat_total": 103550.0,
+      "ind3_prescripciones": 151,
+      "ind3_med12_levetiracetam": 13720.0,
+      "ind4_costo_prom_interv": 4615.354,
+      "ind5_relacion_ing_egr": 1.0998,
+      "ind6_pct_pend_mas_60d": 81.3636,
+      "ind7_tasa_cobertura_cirugia": 49.2063,
+      "ind8_casos_ultimo_corte": 85
+    }
+  },
+  "estado_final": {
+    "conteos": {
+      "dim_paciente": 36,
+      "dim_poliza": 32,
+      "dim_medico": 11,
+      "dim_cliente": 43,
+      "hecho_diagnostico": 192,
+      "hecho_tratamiento": 151,
+      "hecho_intervencion": 72,
+      "hecho_facturacion_linea": 486,
+      "hecho_factura_ciclo": 486,
+      "hecho_epidemiologico": 14
+    },
+    "indicadores": {
+      "ind1_costo_prom_diag": 293.0729,
+      "ind2_pct_comorbilidad": 54.2857,
+      "ind3_costo_trat_total": 103550.0,
+      "ind3_prescripciones": 151,
+      "ind3_med12_levetiracetam": 13720.0,
+      "ind4_costo_prom_interv": 4615.354,
+      "ind5_relacion_ing_egr": 1.0998,
+      "ind6_pct_pend_mas_60d": 81.3636,
+      "ind7_tasa_cobertura_cirugia": 49.2063,
+      "ind8_casos_ultimo_corte": 85
+    }
+  }
+}

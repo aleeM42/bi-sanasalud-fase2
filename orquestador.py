@@ -245,6 +245,7 @@ def cmd_todo(args: argparse.Namespace) -> None:
     cmd_oltp(args)
     cmd_dwh(args)
     cmd_etl_inicial(args)
+    cmd_demo_incremental(args)
     cmd_ensayo_defensa(args)
     cmd_validar(args)
     cmd_capturas(args)

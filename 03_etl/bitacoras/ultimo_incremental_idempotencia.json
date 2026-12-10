@@ -1,0 +1,44 @@
+{
+  "run_id_1": 3,
+  "cambios_run_1": 122,
+  "run_id_2": 4,
+  "cambios_run_2": 0,
+  "idempotente": true,
+  "antes": {
+    "conteos": {
+      "dim_paciente": 36,
+      "dim_historia_medica": 27,
+      "dim_medico": 11,
+      "dim_area": 9,
+      "dim_poliza": 32,
+      "hecho_diagnostico": 180,
+      "hecho_tratamiento": 145,
+      "hecho_intervencion": 68,
+      "hecho_facturacion_linea": 464,
+      "hecho_factura_ciclo": 464,
+      "hecho_epidemiologico": 7
+    },
+    "facturas_pagadas": 246,
+    "monto_pagado_total": 302080.63,
+    "cortes_epidemiologicos": 1
+  },
+  "despues": {
+    "conteos": {
+      "dim_paciente": 36,
+      "dim_historia_medica": 30,
+      "dim_medico": 11,
+      "dim_area": 9,
+      "dim_poliza": 32,
+      "hecho_diagnostico": 192,
+      "hecho_tratamiento": 151,
+      "hecho_intervencion": 72,
+      "hecho_facturacion_linea": 486,
+      "hecho_factura_ciclo": 486,
+      "hecho_epidemiologico": 14
+    },
+    "facturas_pagadas": 266,
+    "monto_pagado_total": 310045.63,
+    "cortes_epidemiologicos": 2
+  },
+  "facturas_cambiadas": 16
+}
